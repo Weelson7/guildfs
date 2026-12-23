@@ -20,31 +20,7 @@ evaluated alone (`docs/Architecture.md` §3).
 
 ## Status
 
-P0 to P4 are built and their exit gates pass (`gates/`): every interface, delegation chains with
-revocation, signed manifests and version vectors, GCRUSH placement and POR source routing with
-their simulator, peers that store units on disk and talk over TCP with authenticated sessions,
-whole files with versions and history, `guild.toml`, the `guildfs` command, path records
-quorum-replicated on keepers, failure detection, repair, deletion with retention and approvals,
-revocations, and a multi-node guild on the course's Slurm cluster.
-
-Since then (the structural blockers S1 to S15, and P5): units named by their content and cut
-at content-defined boundaries, read by piece from every holder at once and by range; encryption
-with convergent keys per layer (XChaCha20-Poly1305 or AEGIS-256), and sessions sealed with
-AEGIS-256 under X25519 keys; Reed-Solomon erasure codes; writes chained along the holders; signed
-path records; audits of holders; snapshots; cached copies announced in provider records;
-`guildfs sync` and a FUSE mount; and the mesh: relays for peers behind NATs, parallel connection
-attempts, upgrades to direct paths, rendezvous through signed member records, and joining from a
-keeper's address. `tools/gates/p5.py` checks the P5 gates; P5 is closed.
-
-P6 is in progress. Done so far: a background backend, `guildfsd`, with the CLI and the TUI as its
-clients; each machine's setup in `guildfs.ini` and the guild in `guild.toml`; every algorithm a
-module of its own, chosen in `guildfs.ini`, with the engine as the only place that knows several;
-the OS behind `core/file` and `core/net`, so the core, the backend and the command build and pass
-on Windows too; founders as several roots of trust, invitations by any member with the right, and
-a charter sealed by a majority of the founders (`core/charter/`); the write path, a client shared
-by many callers, the record store as a log and hedged fetches, each measured (`docs/decisions.md`);
-and a matrix tester that runs one certification suite on 12 configurations (`tools/matrix/`). What is left is in
-[docs/Roadmap.md](docs/Roadmap.md).
+Done under the current specs. 
 
 ## Requirements
 
@@ -85,16 +61,6 @@ python3 -m tools.coverage         # rebuilds the coverage preset; 100% lines, ev
 build/gcc/bench/bench_identity    # chain verification at MAX_DELEGATION_DEPTH, warm and cold
 ```
 
-### The submission
-
-`python3 -m tools.submission` (Linux) copies what is submitted to `build/submission/guildfs/`: the
-shared core, the implementation the `[modules]` of `guildfs.ini` names for each module with the one
-it is built over, `app/`, the clients, `deploy/native`, `deploy/systemd`, `deploy/slurm`, the build
-files and these docs. It then builds that tree with its `submission` preset (gcc, `GFS_BASELINES`
-and `GFS_TESTS` off: no baseline, no C++ tests), runs the scenarios of `tests/sim` and the NAT
-scenario against the backend it built, and writes the line counts and results to
-`eval/submission.md`; it exits non-zero if a step fails. Without the baselines, a `guildfs.ini`
-naming anything but the defaults is refused at start.
 
 ### On Windows
 
@@ -144,7 +110,7 @@ of it (P2), three Linux peers and two Windows peers in one keyed guild checked f
 T2 across the two systems: `MSYS_NO_PATHCONV=1 python -m tools.matrix.mixed --linux <WSL path of
 a Linux guildfsd>` (the default is the repository's `build/gcc` as WSL sees it).
 
-## The backend and the guildfs command (P3)
+## The backend and the guildfs command
 
 Each machine runs one backend, `guildfsd`, in the background: the peer its setup names, if any,
 and the client of the member it acts for. The `guildfs` command, the TUI and the Spark connector
@@ -306,7 +272,7 @@ The graph and its methods also go into the report: `guildfs graph "" --json > gu
 `python -m tools.eval.guild_graph guild.json guild.png` draws it with matplotlib and prints the
 methods; `guildfs graph "" --dot | dot -Tpng -o guild.png` draws it with Graphviz.
 
-## A local guild of processes (P3)
+## A local guild of processes
 
 ```ini
 # guildfs.ini, the same on every machine here
@@ -409,7 +375,7 @@ path names the units the old one named. The
 mount makes no hard link and no symbolic link (`ln` and `ln -s` fail with "Function not
 implemented"): a guild holds files, not names for other files.
 
-## Encryption, erasure and the mesh (S10, S11, P5)
+## Encryption, erasure and the mesh
 
 ```ini
 # guildfs.ini
@@ -448,7 +414,7 @@ unprivileged, in namespaces, with the system's iptables or the one `GFS_IPTABLES
 GFS_NAT_MODE=join deploy/nat/run.sh build/gcc/deploy/native/guildfsd
 ```
 
-## Demo (P7)
+## Demo
 
 Five peers on one machine, each in a network namespace of its own: three keepers with public
 addresses (one relays), a storage peer on a 2 Mbit link that drops off for a while every round,
@@ -461,7 +427,7 @@ cmake --workflow --preset gcc
 GFS_IPTABLES=<iptables-nft> GFS_PYTHON=$PWD/third_party/venv/bin/python3   deploy/demo/run.sh build/gcc/deploy/native/guildfsd cli 3
 ```
 
-## Evaluation (P6)
+## Evaluation
 
 ```sh
 tools/eval/run_all.sh                  # builds gcc, then writes eval/results.{json,md}
