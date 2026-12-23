@@ -1,0 +1,89 @@
+{
+  "phase": "P0",
+  "commit": "801ed4b86899269dabb1a71aa73dd9e17c2872eb",
+  "dirty": false,
+  "passed": true,
+  "gates": [
+    {
+      "name": "warnings as errors on every compiler",
+      "passed": true,
+      "detail": {
+        "gcc": {
+          "passed": true
+        },
+        "clang": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "sanitizers pass",
+      "passed": true,
+      "detail": {
+        "asan": {
+          "passed": true
+        },
+        "tsan": {
+          "passed": true
+        },
+        "fuzz": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "every interface has an api.hpp and a conformance suite",
+      "passed": true,
+      "detail": {
+        "cipher": {
+          "passed": true
+        },
+        "codec": {
+          "passed": true
+        },
+        "control": {
+          "passed": true
+        },
+        "discovery": {
+          "passed": true
+        },
+        "identity": {
+          "passed": true
+        },
+        "placement": {
+          "passed": true
+        },
+        "redundancy": {
+          "passed": true
+        },
+        "routing": {
+          "passed": true
+        },
+        "storage": {
+          "passed": true
+        },
+        "transport": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "smallest guild starts, stores one unit and reads it back",
+      "passed": true,
+      "detail": {
+        "cases": 5
+      }
+    },
+    {
+      "name": "include linter catches a planted violation",
+      "passed": true,
+      "detail": {
+        "before": [],
+        "planted": [
+          "core/engine/planted.cpp: includes placement/round_robin/round_robin.hpp: only placement/api.hpp is public"
+        ],
+        "after": []
+      }
+    }
+  ]
+}

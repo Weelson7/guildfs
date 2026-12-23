@@ -1,0 +1,115 @@
+{
+  "phase": "P2",
+  "commit": "801ed4b86899269dabb1a71aa73dd9e17c2872eb",
+  "dirty": false,
+  "passed": true,
+  "gates": [
+    {
+      "name": "every preset builds and passes",
+      "passed": true,
+      "detail": {
+        "gcc": {
+          "passed": true
+        },
+        "clang": {
+          "passed": true
+        },
+        "asan": {
+          "passed": true
+        },
+        "tsan": {
+          "passed": true
+        },
+        "fuzz": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "placement conformance passes for round_robin and gcrush",
+      "passed": true,
+      "detail": {
+        "cases": 3,
+        "implementations": [
+          "round_robin",
+          "gcrush"
+        ]
+      }
+    },
+    {
+      "name": "R = 5 over 6 regions: GCRUSH spans 5 regions in 100% of 10^5 placements",
+      "passed": true,
+      "detail": {
+        "gcrush": 1,
+        "round_robin_baseline": 0
+      }
+    },
+    {
+      "name": "adding one average peer remaps at most twice the ideal fraction (20 trials)",
+      "passed": true,
+      "detail": {
+        "bench": "remap_one_peer_added",
+        "placement": "gcrush",
+        "fraction": 0.06395,
+        "ideal": 0.047619
+      }
+    },
+    {
+      "name": "routing conformance passes for greedy_nearest and por",
+      "passed": true,
+      "detail": {
+        "cases": 4,
+        "implementations": [
+          "greedy_nearest",
+          "por"
+        ]
+      }
+    },
+    {
+      "name": "POR's split is within 2% of max-min fair; GreedyNearest is worse in the burst scenario",
+      "passed": true,
+      "detail": {
+        "por_split": {
+          "bench": "split_100_50",
+          "router": "por",
+          "share_fast": 0.666667,
+          "fair": 0.666667
+        },
+        "greedy_split": {
+          "bench": "split_100_50",
+          "router": "greedy_nearest",
+          "share_fast": 0.998,
+          "fair": 0.666667
+        },
+        "burst_makespan_s": {
+          "por": 10.4858,
+          "greedy_nearest": 41.0832
+        }
+      }
+    },
+    {
+      "name": "a POR decision among 10 candidates costs at most 5 us (median)",
+      "passed": true,
+      "detail": {
+        "bench": "decision_10_candidates",
+        "router": "por",
+        "median_ns": 437
+      }
+    },
+    {
+      "name": "placement and routing are deterministic for the same seed and layout",
+      "passed": true,
+      "detail": {
+        "placement": {
+          "cases": 1
+        },
+        "routing": {
+          "cases": 1
+        },
+        "sim": {
+          "cases": 1
+        }
+      }
+    }
+  ]
+}

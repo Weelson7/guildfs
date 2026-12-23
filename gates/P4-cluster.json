@@ -1,0 +1,21 @@
+{
+  "job": 6671,
+  "cluster": "intro-new (course Slurm cluster)",
+  "nodes_used": "intro-new[01-03]",
+  "launched_with": "deploy/slurm/launch_guild.sh --peers 6 --nodes 3 --non-keepers 1 (guildfsd)",
+  "peers": 6,
+  "nodes": 3,
+  "reachable": 6,
+  "non_keepers": 1,
+  "put": {
+    "path": "smoke/check.bin",
+    "version": 1
+  },
+  "get": {
+    "path": "smoke/check.bin",
+    "local": "/home/2026403422/guildfs-run/6671/smoke.out",
+    "size": 3000000
+  },
+  "identical": true,
+  "passed": true
+}

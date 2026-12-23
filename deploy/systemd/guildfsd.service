@@ -1,0 +1,15 @@
+# This machine's GuildFS backend as a systemd user service (docs/LocalInterface.md). Copy it to
+# ~/.config/systemd/user/, point ExecStart at guildfsd and this machine's guildfs.ini, then
+# `systemctl --user enable --now guildfsd`; the guildfs command talks to it as to `guildfs start`.
+[Unit]
+Description=GuildFS backend
+After=network-online.target
+
+[Service]
+ExecStart=%h/guildfs/build/gcc/deploy/native/guildfsd --setup %h/.config/guildfs/guildfs.ini serve
+# SIGTERM stops it cleanly: transfers in flight fail, the peer stops after its current step
+TimeoutStopSec=60
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,91 @@
+{
+  "phase": "P3",
+  "commit": "801ed4b86899269dabb1a71aa73dd9e17c2872eb",
+  "dirty": false,
+  "passed": true,
+  "gates": [
+    {
+      "name": "every preset builds and passes",
+      "passed": true,
+      "detail": {
+        "gcc": {
+          "passed": true
+        },
+        "clang": {
+          "passed": true
+        },
+        "asan": {
+          "passed": true
+        },
+        "tsan": {
+          "passed": true
+        },
+        "fuzz": {
+          "passed": true
+        },
+        "python": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "the dataset matrix round-trips through LocalDisk and InMemory",
+      "passed": true,
+      "detail": {
+        "local guild: the dataset matrix round-trips byte-identically": {
+          "passed": true,
+          "cases": 1
+        }
+      }
+    },
+    {
+      "name": "units are checked on read and on scrub; a flipped byte is read around",
+      "passed": true,
+      "detail": {
+        "local guild: a flipped byte*": {
+          "passed": true,
+          "cases": 1
+        },
+        "local_disk: a flipped byte*": {
+          "passed": true,
+          "cases": 1
+        }
+      }
+    },
+    {
+      "name": "a Critical write needs R distinct regions, checked with R and R + 1",
+      "passed": true,
+      "detail": {
+        "local guild: Critical*": {
+          "passed": true,
+          "cases": 1
+        }
+      }
+    },
+    {
+      "name": "TSan reports no data race across 100 runs of the dataset matrix",
+      "passed": true,
+      "detail": {
+        "runs": 100,
+        "failures": 0
+      }
+    },
+    {
+      "name": "modularity: swapping placement and routing in guild.toml still round-trips",
+      "passed": true,
+      "detail": {
+        "local guild: swapping*": {
+          "passed": true,
+          "cases": 1
+        }
+      }
+    },
+    {
+      "name": "several guildfs processes on one machine over loopback, through the CLI",
+      "passed": true,
+      "detail": {
+        "tests": 4
+      }
+    }
+  ]
+}

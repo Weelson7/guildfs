@@ -1,0 +1,101 @@
+{
+  "phase": "P1",
+  "commit": "801ed4b86899269dabb1a71aa73dd9e17c2872eb",
+  "dirty": false,
+  "passed": true,
+  "gates": [
+    {
+      "name": "every preset builds and passes",
+      "passed": true,
+      "detail": {
+        "gcc": {
+          "passed": true
+        },
+        "clang": {
+          "passed": true
+        },
+        "asan": {
+          "passed": true
+        },
+        "tsan": {
+          "passed": true
+        },
+        "fuzz": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "IIdentityBackend conformance passes for DelegationChain and FlatAcl",
+      "passed": true,
+      "detail": {
+        "cases": 4,
+        "implementations": [
+          "flat_acl",
+          "delegation_chain"
+        ]
+      }
+    },
+    {
+      "name": "10^4 random delegation chains never grant more than their issuers held",
+      "passed": true,
+      "detail": {
+        "cases": 1,
+        "chains": 10000
+      }
+    },
+    {
+      "name": "expired, revoked and forged certificates are rejected, by test and by fuzzing",
+      "passed": true,
+      "detail": {
+        "certificates are valid only between not_before and not_after": {
+          "passed": true,
+          "cases": 1
+        },
+        "a revoked certificate*": {
+          "passed": true,
+          "cases": 1
+        },
+        "forged and tampered certificates are refused": {
+          "passed": true,
+          "cases": 1
+        },
+        "a cached chain does not outlive*": {
+          "passed": true,
+          "cases": 1
+        },
+        "fuzz_certificate_chain": {
+          "passed": true,
+          "seconds": 600,
+          "executions": 18115197
+        }
+      }
+    },
+    {
+      "name": "certificate and manifest decoders survive 10 minutes of fuzzing",
+      "passed": true,
+      "detail": {
+        "fuzz_certificate_chain": {
+          "passed": true,
+          "seconds": 600,
+          "executions": 18115197
+        },
+        "fuzz_manifest": {
+          "passed": true,
+          "seconds": 600,
+          "executions": 31395900
+        }
+      }
+    },
+    {
+      "name": "chain verification at MAX_DELEGATION_DEPTH within 10 us (median, repeated chain)",
+      "passed": true,
+      "detail": {
+        "median_ns": {
+          "chain_verify_depth_8_warm": 68,
+          "chain_verify_depth_8_cold": 270686
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+ "system": "hdfs",
+ "nodes": 6,
+ "modes": {
+  "rep": "three replicas",
+  "ec": "RS-3-2-1024k"
+ },
+ "cases": {
+  "rep/write": {
+   "client_cpu_s_per_GiB": 6.799999999999998,
+   "peers_cpu_s_per_GiB": 15.920000000000002,
+   "sent_per_byte": 2.0248622273405394,
+   "MBps": {
+    "median": 174.84654588208198,
+    "min": 145.06883759325137,
+    "max": 206.66445388348538,
+    "n": 3
+   },
+   "stored_per_byte": 3.0
+  },
+  "rep/read": {
+   "client_cpu_s_per_GiB": 5.280000000000001,
+   "peers_cpu_s_per_GiB": 2.4800000000000018,
+   "sent_per_byte": 0.6762847825884819,
+   "MBps": {
+    "median": 412.86431178190054,
+    "min": 240.12430656089606,
+    "max": 413.69059936062916,
+    "n": 3
+   }
+  },
+  "rep/ranges": {
+   "client_cpu_s_per_GiB": 2.879999999999999,
+   "peers_cpu_s_per_GiB": 2.1999999999999993,
+   "sent_per_byte": 1.0145404674112797,
+   "ms": {
+    "median": 3.2741605,
+    "min": 2.717175,
+    "max": 97.744998,
+    "n": 64,
+    "p95": 7.779996
+   }
+  },
+  "rep/many_write": {
+   "client_cpu_s_per_GiB": 9.786666666666667,
+   "peers_cpu_s_per_GiB": 9.706666666666669,
+   "sent_per_byte": 2.025583536674579,
+   "MBps": {
+    "median": 478.6207978130373,
+    "min": 454.79383883057665,
+    "max": 488.51684072571766,
+    "n": 3
+   }
+  },
+  "rep/many_read": {
+   "client_cpu_s_per_GiB": 8.293333333333333,
+   "peers_cpu_s_per_GiB": 3.066666666666663,
+   "sent_per_byte": 0.5932286195456982,
+   "MBps": {
+    "median": 737.3739079003763,
+    "min": 693.5225681850724,
+    "max": 804.4716501013353,
+    "n": 3
+   }
+  },
+  "ec/write": {
+   "client_cpu_s_per_GiB": 15.36,
+   "peers_cpu_s_per_GiB": 7.040000000000002,
+   "sent_per_byte": 1.3533018256227176,
+   "MBps": {
+    "median": 120.49095110566799,
+    "min": 117.77864221810707,
+    "max": 124.89371757402901,
+    "n": 3
+   },
+   "stored_per_byte": 1.671875
+  },
+  "ec/read": {
+   "client_cpu_s_per_GiB": 5.973333333333334,
+   "peers_cpu_s_per_GiB": 2.5066666666666655,
+   "sent_per_byte": 0.9006228049596151,
+   "MBps": {
+    "median": 317.66124883498276,
+    "min": 309.48522533175895,
+    "max": 318.98401827604505,
+    "n": 3
+   }
+  },
+  "ec/ranges": {
+   "client_cpu_s_per_GiB": 4.199999999999999,
+   "peers_cpu_s_per_GiB": 3.240000000000002,
+   "sent_per_byte": 1.1802513636648655,
+   "ms": {
+    "median": 6.0188765,
+    "min": 3.5889699999999998,
+    "max": 108.88971,
+    "n": 64,
+    "p95": 12.926749
+   }
+  },
+  "ec/many_write": {
+   "client_cpu_s_per_GiB": 23.679999999999996,
+   "peers_cpu_s_per_GiB": 4.999999999999994,
+   "sent_per_byte": 1.3624476802845795,
+   "MBps": {
+    "median": 307.58838470396466,
+    "min": 274.77821933805853,
+    "max": 313.52499048136605,
+    "n": 3
+   }
+  },
+  "ec/many_read": {
+   "client_cpu_s_per_GiB": 10.106666666666667,
+   "peers_cpu_s_per_GiB": 1.8000000000000067,
+   "sent_per_byte": 0.8215540659924349,
+   "MBps": {
+    "median": 692.6939557649282,
+    "min": 612.184260377948,
+    "max": 745.9585835879982,
+    "n": 3
+   }
+  },
+  "rep/small_write": {
+   "client_cpu_s_per_GiB": 741.86752,
+   "peers_cpu_s_per_GiB": 1914.9619199999997,
+   "sent_per_byte": 4.071416625976562,
+   "files_per_s": {
+    "median": 163.63159010718925,
+    "min": 163.63159010718925,
+    "max": 163.63159010718925,
+    "n": 1
+   }
+  },
+  "rep/small_list": {
+   "client_cpu_s_per_GiB": 26.214400000000023,
+   "peers_cpu_s_per_GiB": 6.553600000000094,
+   "sent_per_byte": 0.395984130859375,
+   "ms": {
+    "median": 101.803805,
+    "min": 101.803805,
+    "max": 101.803805,
+    "n": 1
+   }
+  },
+  "rep/small_read": {
+   "client_cpu_s_per_GiB": 1520.4352000000001,
+   "peers_cpu_s_per_GiB": 1966.08,
+   "sent_per_byte": 1.8584765625,
+   "ms": {
+    "median": 3.210929,
+    "min": 1.7092679999999998,
+    "max": 83.95089,
+    "n": 50,
+    "p95": 7.699324
+   }
+  },
+  "rep/degraded": {
+   "client_cpu_s_per_GiB": 5.333333333333333,
+   "peers_cpu_s_per_GiB": 1.1199999999999999,
+   "sent_per_byte": 0.6765173946817716,
+   "MBps": {
+    "median": 368.97669404838797,
+    "min": 344.23606550649816,
+    "max": 404.28319359839287,
+    "n": 3
+   }
+  },
+  "ec/degraded": {
+   "client_cpu_s_per_GiB": 6.8,
+   "peers_cpu_s_per_GiB": 1.2266666666666595,
+   "sent_per_byte": 0.9004229406515757,
+   "MBps": {
+    "median": 300.06843451252035,
+    "min": 237.5701648552272,
+    "max": 316.69483203094336,
+    "n": 3
+   }
+  },
+  "repair": {
+   "s": {
+    "median": 22.143479882739484,
+    "min": 22.143479882739484,
+    "max": 22.143479882739484,
+    "n": 1
+   },
+   "lost_bytes": 227442688,
+   "dead_after_s": 20
+  },
+  "rep/after_repair": {
+   "client_cpu_s_per_GiB": 5.173333333333332,
+   "peers_cpu_s_per_GiB": 3.2266666666666644,
+   "sent_per_byte": 0.6779232497016588,
+   "MBps": {
+    "median": 402.2450930789833,
+    "min": 363.66642163971596,
+    "max": 407.53537093881295,
+    "n": 3
+   }
+  },
+  "ec/after_repair": {
+   "client_cpu_s_per_GiB": 7.093333333333334,
+   "peers_cpu_s_per_GiB": 2.9066666666666663,
+   "sent_per_byte": 0.9019631048043569,
+   "MBps": {
+    "median": 292.3329025310451,
+    "min": 212.8900357560435,
+    "max": 329.6130137487471,
+    "n": 3
+   }
+  }
+ }
+}

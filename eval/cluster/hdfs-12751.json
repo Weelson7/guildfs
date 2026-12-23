@@ -1,0 +1,9 @@
+{
+ "system": "hdfs",
+ "nodes": 6,
+ "modes": {
+  "rep": "three replicas",
+  "ec": "RS-3-2-1024k"
+ },
+ "cases": {}
+}

@@ -1,0 +1,94 @@
+{
+  "phase": "P5",
+  "commit": "3a829d3743dec3489b3d634c9caa8b0a28fb6e44",
+  "dirty": false,
+  "passed": true,
+  "gates": [
+    {
+      "name": "every preset builds and passes",
+      "passed": true,
+      "detail": {
+        "gcc": {
+          "passed": true
+        },
+        "clang": {
+          "passed": true
+        },
+        "asan": {
+          "passed": true
+        },
+        "tsan": {
+          "passed": true
+        },
+        "fuzz": {
+          "passed": true
+        },
+        "python": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "the discovery suite passes for StaticAddressBook and Rendezvous, and the transport suite for TcpDirect with relays",
+      "passed": true,
+      "detail": {
+        "discovery": {
+          "cases": 2
+        },
+        "transport": {
+          "cases": 2
+        },
+        "listed": {
+          "test_discovery.cpp": true,
+          "test_transport.cpp": true
+        }
+      }
+    },
+    {
+      "name": "two peers behind two emulated NATs, one symmetric, exchange a file through a relay, and the internet cannot reach them: with guild.toml naming the relay, and with only the keeper's address, each peer picking its relay among the members",
+      "passed": true,
+      "detail": {
+        "relayed": true,
+        "join": true
+      }
+    },
+    {
+      "name": "a relay cannot impersonate either end",
+      "passed": true,
+      "detail": {
+        "tcp_direct: a relay answering*": {
+          "passed": true,
+          "cases": 1
+        },
+        "tcp_direct: a peer behind a relay*": {
+          "passed": true,
+          "cases": 2
+        }
+      }
+    },
+    {
+      "name": "a relayed session moves to a direct path without failing a call in flight",
+      "passed": true,
+      "detail": {
+        "tcp_direct: a call in flight on a relayed session*": {
+          "passed": true,
+          "cases": 1
+        }
+      }
+    },
+    {
+      "name": "relayed transfers load the relay's uplink in POR, and an equal direct source is preferred",
+      "passed": true,
+      "detail": {
+        "por: a relayed source*": {
+          "passed": true,
+          "cases": 1
+        },
+        "a read prefers the holder reached directly*": {
+          "passed": true,
+          "cases": 1
+        }
+      }
+    }
+  ]
+}

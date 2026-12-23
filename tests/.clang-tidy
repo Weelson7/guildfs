@@ -1,0 +1,13 @@
+# doctest's registration macros define globals; test literals are not magic numbers.
+InheritParentConfig: true
+Checks: >
+  -cert-err58-cpp,
+  -cppcoreguidelines-avoid-non-const-global-variables,
+  -cppcoreguidelines-avoid-do-while,
+  -misc-use-anonymous-namespace,
+  -readability-function-cognitive-complexity,
+  -readability-magic-numbers
+CheckOptions:
+  # a fixture is a struct, and marks the members a test should not touch with the suffix of a
+  # private one
+  readability-identifier-naming.MemberIgnoredRegexp: '^[a-z][a-z0-9_]*_$'

@@ -1,0 +1,9 @@
+# Benchmarks share the tests' relaxations: they are test code that happens to time itself.
+InheritParentConfig: true
+Checks: >
+  -cert-err58-cpp,
+  -cppcoreguidelines-avoid-non-const-global-variables,
+  -cppcoreguidelines-avoid-do-while,
+  -misc-use-anonymous-namespace,
+  -readability-function-cognitive-complexity,
+  -readability-magic-numbers

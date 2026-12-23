@@ -1,0 +1,69 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  build:
+    name: ${{ matrix.os }} / ${{ matrix.preset }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, preset: gcc}
+          - {os: ubuntu-24.04, preset: clang}
+          - {os: ubuntu-24.04, preset: asan}
+          - {os: ubuntu-24.04, preset: tsan}
+          - {os: ubuntu-24.04, preset: fuzz}
+          - {os: macos-14, preset: clang}
+    runs-on: ${{ matrix.os }}
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --workflow --preset ${{ matrix.preset }}
+      # Roadmap P1: the certificate and manifest decoders are fuzzed for at least 10 minutes.
+      - if: matrix.preset == 'fuzz'
+        run: |
+          for target in build/fuzz/fuzz/fuzz_*; do
+            setarch "$(uname -m)" -R "$target" -max_total_time=600 -max_len=65536
+          done
+
+  # Instructions §6: 100% of lines, every function, at least 98% of branches.
+  coverage:
+    runs-on: ubuntu-24.04
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m tools.coverage
+
+  # Roadmap P3: several guildfs processes on one machine over loopback, each command a client of
+  # the backend it started.
+  python:
+    runs-on: ubuntu-24.04
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/install_third_party.sh
+      - run: cmake --preset gcc && cmake --build --preset gcc --target guildfsd
+      - run: third_party/venv/bin/python -m unittest tests.python.test_cli -v
+      # The sim suite: whole use cases (torrent, GFS, cloud, backup, churn) through the command.
+      - run: third_party/venv/bin/python -m unittest discover -s tests/sim -t . -v
+
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r tools/requirements.txt
+      - run: python -m tools.style --check
+      - run: cmake --preset clang
+      # clang-tidy parses sources that include <sodium.h>, which the libsodium build installs.
+      - run: cmake --build build/clang --target libsodium_build
+      - run: git ls-files '*.cpp' | grep -v '^fuzz/' | xargs clang-tidy -p build/clang --quiet
+      - run: ruff check . && ruff format --check .
+      - run: mypy tools tests/python tests/sim cli/guildfs
+      - run: python -m tools.lint_includes
+      - run: python -m tools.check_budget
+      - run: python -m unittest discover -s tests/python -t . -v

@@ -1,0 +1,67 @@
+/* the TUI's layout; colours are the theme's variables, so they follow light and dark themes */
+
+#machine, #intro {
+    height: auto;
+    padding: 0 1;
+    color: $text-muted;
+}
+
+DataTable {
+    height: 1fr;
+}
+
+TabbedContent, TabPane {
+    height: 1fr;
+}
+
+#prefix {
+    margin: 0 1;
+}
+
+#details {
+    height: auto;
+    max-height: 8;
+    padding: 0 1;
+    border-top: solid $primary;
+}
+
+#drawing {
+    width: 1fr;
+    padding: 0 1;
+}
+
+#canvas {
+    width: auto;
+}
+
+#panel {
+    width: 36;
+    padding: 0 1;
+    border-left: solid $primary;
+}
+
+Markdown {
+    height: 1fr;
+}
+
+Form, Confirm {
+    align: center middle;
+}
+
+.dialog {
+    width: 72;
+    max-width: 100%;
+    height: auto;
+    padding: 1 2;
+    border: thick $primary;
+    background: $surface;
+}
+
+.heading {
+    text-style: bold;
+}
+
+.hint {
+    margin-top: 1;
+    color: $text-muted;
+}

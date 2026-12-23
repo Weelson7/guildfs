@@ -1,0 +1,31 @@
+{
+ "rate": "none",
+ "nodes": 6,
+ "peers": 12,
+ "cluster": true,
+ "cases": {
+  "write": {
+   "MBps": {
+    "median": 400.2737196965523,
+    "min": 394.0980821020453,
+    "max": 417.4164078126824,
+    "n": 3
+   },
+   "client_cpu_s_per_GiB": 11.360000000000001,
+   "peers_cpu_s_per_GiB": 8.959999999999999,
+   "sent_per_byte": 1.2649471039573352,
+   "stored_per_byte": 1.5013076265652974
+  },
+  "read": {
+   "MBps": {
+    "median": 746.6001694192222,
+    "min": 689.4672405382453,
+    "max": 791.1550722763853,
+    "n": 3
+   },
+   "client_cpu_s_per_GiB": 9.680000000000001,
+   "peers_cpu_s_per_GiB": 3.0933333333333337,
+   "sent_per_byte": 0.8021737883488337
+  }
+ }
+}

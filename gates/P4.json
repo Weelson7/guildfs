@@ -1,0 +1,146 @@
+{
+  "phase": "P4",
+  "commit": "801ed4b86899269dabb1a71aa73dd9e17c2872eb",
+  "dirty": false,
+  "passed": true,
+  "gates": [
+    {
+      "name": "every preset builds and passes",
+      "passed": true,
+      "detail": {
+        "gcc": {
+          "passed": true
+        },
+        "clang": {
+          "passed": true
+        },
+        "asan": {
+          "passed": true
+        },
+        "tsan": {
+          "passed": true
+        },
+        "fuzz": {
+          "passed": true
+        },
+        "python": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "the control-plane conformance suite passes for QuorumStore and LocalStore",
+      "passed": true,
+      "detail": {
+        "cases": 5,
+        "implementations": [
+          "local_store",
+          "quorum_store"
+        ]
+      }
+    },
+    {
+      "name": "concurrent writers, under every delivery the harness generates, keep both",
+      "passed": true,
+      "detail": {
+        "quorum store: concurrent*": {
+          "passed": true,
+          "cases": 1
+        }
+      }
+    },
+    {
+      "name": "a partition without a quorum fails writes, and reads repair every replica",
+      "passed": true,
+      "detail": {
+        "quorum store: a partition*": {
+          "passed": true,
+          "cases": 1
+        },
+        "quorum store: a keeper that missed*": {
+          "passed": true,
+          "cases": 1
+        }
+      }
+    },
+    {
+      "name": "a killed keeper's Critical units: none before the delay, then restored, timed",
+      "passed": true,
+      "detail": {
+        "repair_ms": 7190,
+        "delay_s": 4
+      }
+    },
+    {
+      "name": "a guild of at least 4 peers across at least 3 Slurm nodes, with a peer that is not a keeper",
+      "passed": true,
+      "detail": {
+        "job": 6671,
+        "cluster": "intro-new (course Slurm cluster)",
+        "nodes_used": "intro-new[01-03]",
+        "launched_with": "deploy/slurm/launch_guild.sh --peers 6 --nodes 3 --non-keepers 1 (guildfsd)",
+        "peers": 6,
+        "nodes": 3,
+        "reachable": 6,
+        "non_keepers": 1,
+        "put": {
+          "path": "smoke/check.bin",
+          "version": 1
+        },
+        "get": {
+          "path": "smoke/check.bin",
+          "local": "/home/2026403422/guildfs-run/6671/smoke.out",
+          "size": 3000000
+        },
+        "identical": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "a deleted file is unreadable at once, restorable, and freed after retention",
+      "passed": true,
+      "detail": {
+        "files: a deletion is restorable*": {
+          "passed": true,
+          "cases": 1
+        },
+        "purge: units*": {
+          "passed": true,
+          "cases": 1
+        },
+        "local guild: with quorum_store*": {
+          "passed": true,
+          "cases": 1
+        }
+      }
+    },
+    {
+      "name": "the Slurm scripts' check passes on loopback, with the CLI and with guildfsd",
+      "passed": true,
+      "detail": {
+        "tests": 7
+      }
+    },
+    {
+      "name": "the certificate, manifest and record decoders survive 60 minutes of fuzzing",
+      "passed": true,
+      "detail": {
+        "fuzz_certificate_chain": {
+          "passed": true,
+          "seconds": 3600,
+          "executions": 95406861
+        },
+        "fuzz_manifest": {
+          "passed": true,
+          "seconds": 3600,
+          "executions": 79840904
+        },
+        "fuzz_records": {
+          "passed": true,
+          "seconds": 3600,
+          "executions": 142472342
+        }
+      }
+    }
+  ]
+}
